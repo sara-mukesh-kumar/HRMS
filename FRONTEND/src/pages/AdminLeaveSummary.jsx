@@ -485,7 +485,7 @@ const AdminLeaveSummary = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-6">
+    <div className="min-h-screen p-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -518,7 +518,7 @@ const AdminLeaveSummary = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white rounded-2xl shadow-lg p-6 mb-8"
+          className=" rounded-2xl shadow-lg p-6 mb-8"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div>
@@ -530,7 +530,7 @@ const AdminLeaveSummary = () => {
                 placeholder="Search by ID or Name..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition duration-200"
+                className="w-full border-2 border-gray-500 rounded-xl px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition duration-200"
               />
             </div>
 
@@ -542,7 +542,7 @@ const AdminLeaveSummary = () => {
                 <select
                   value={selectedYear}
                   onChange={(e) => setSelectedYear(e.target.value)}
-                  className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition duration-200"
+                  className="w-full border-2 border-gray-500 rounded-xl px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition duration-200"
                 >
                   <option value="All">All Years</option>
                   {availableYears.map((y) => (
@@ -561,7 +561,7 @@ const AdminLeaveSummary = () => {
                   value={selectedMonth}
                   onChange={(e) => setSelectedMonth(e.target.value)}
                   disabled={selectedYear === "All"}
-                  className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition duration-200 disabled:opacity-50 disabled:bg-gray-100"
+                  className="w-full border-2 border-gray-500 rounded-xl px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition duration-200 disabled:opacity-50 disabled:bg-gray-100"
                 >
                   <option value="All">All Months</option>
                   {MONTH_OPTIONS.map((m) => (
@@ -605,7 +605,7 @@ const AdminLeaveSummary = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white rounded-2xl shadow-lg overflow-hidden"
+          className=" rounded-2xl shadow-lg overflow-hidden"
         >
           <div className="px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50">
             <h2 className="text-xl font-bold text-gray-900">

@@ -500,7 +500,7 @@ const AdminLocationSettings = () => {
   };
 
   return (
-    <div className="p-6 bg-gradient-to-br from-gray-50 to-indigo-50 min-h-screen font-sans relative">
+    <div className="p-6 min-h-screen font-sans relative">
       <div className="max-w-7xl mx-auto space-y-6">
         
         {/* Global Settings */}

@@ -1,5 +1,3 @@
-// --- START OF FILE Navbar.jsx ---
-
 import { useContext, useState, useRef, useEffect } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -13,39 +11,38 @@ import {
   FaKey,
   FaCog,
   FaPaintBrush,
+  FaCheck,
 } from "react-icons/fa";
 import { useTheme } from "../../context/ThemeContext";
 import { io } from "socket.io-client";
 
-// ⭐ Connect Socket
-const socket = io(import.meta.env.VITE_BACKEND_URL || "http://localhost:5000", {
-  transports: ["websocket"],
-});
-
-const Navbar = () => {
+// ⭐ Receive props from LayoutAdmin
+const Navbar = ({ currentTheme, onThemeChange }) => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const [showMenu, setShowMenu] = useState(false);
-  const [showThemeColors, setShowThemeColors] = useState(false);
+  const [showThemeDropdown, setShowThemeDropdown] = useState(false);
 
   const menuRef = useRef(null);
+  const themeRef = useRef(null);
+  const socketRef = useRef(null);
 
   const { unreadCount, setUnreadCount, addNotification } =
     useContext(NotificationContext);
 
-  const { themeColor, setThemeColor } = useTheme();
+  const { themeColor } = useTheme();
 
   const [idlePopup, setIdlePopup] = useState(null);
 
-  const colors = ["#3B82F6", "#FACC15", "#34D399", "#F472B6"];
-
-  // 🧹 Close dropdown on outside click
+  // 🧹 Close dropdowns on outside click
   useEffect(() => {
     const handleOutside = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) {
         setShowMenu(false);
-        setShowThemeColors(false);
+      }
+      if (themeRef.current && !themeRef.current.contains(e.target)) {
+        setShowThemeDropdown(false);
       }
     };
 
@@ -53,20 +50,20 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleOutside);
   }, []);
 
-  // ================================
-  // 🔥 SOCKET.IO LISTENERS
-  // ================================
+  // ⭐ Socket connection (fixed memory leak)
   useEffect(() => {
     if (!user) return;
 
-    socket.on("connect", () => {
-      console.log("🟢 Socket connected:", socket.id);
-      socket.emit("register", "admin");
+    socketRef.current = io(
+      import.meta.env.VITE_BACKEND_URL || "http://localhost:5000",
+      { transports: ["websocket"] }
+    );
+
+    socketRef.current.on("connect", () => {
+      socketRef.current.emit("register", "admin");
     });
 
-    socket.on("admin-notification", (data) => {
-      console.log("🔥 Notification:", data);
-
+    socketRef.current.on("admin-notification", (data) => {
       if (data.title === "Employee Idle Alert") {
         setIdlePopup(data);
         setTimeout(() => setIdlePopup(null), 6000);
@@ -77,8 +74,7 @@ const Navbar = () => {
     });
 
     return () => {
-      socket.off("connect");
-      socket.off("admin-notification");
+      socketRef.current.disconnect();
     };
   }, [user]);
 
@@ -89,13 +85,13 @@ const Navbar = () => {
 
   return (
     <>
-      {/* ⭐ IDLE POPUP */}
       {idlePopup && (
-        <div className="fixed top-20 right-4 z-50 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg shadow-lg w-80 animate-slide-in">
+        <div className="fixed top-20 right-4 z-[10000] bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg shadow-lg w-80 animate-slide-in">
           <strong className="font-bold flex items-center gap-2">
             <FaBell className="text-red-600" />
             {idlePopup.title}
           </strong>
+
           <p className="text-sm mt-1">{idlePopup.message}</p>
 
           <button
@@ -107,17 +103,56 @@ const Navbar = () => {
         </div>
       )}
 
-      {/* NAVBAR */}
       <nav
-        className="h-16 flex items-center justify-between px-6 shadow-lg relative"
+        className="h-16 flex items-center justify-between px-6 shadow-lg relative z-40"
         style={{ backgroundColor: themeColor }}
       >
-        <h1 className="text-2xl font-bold text-white tracking-wide drop-shadow">
-          
-        </h1>
+        <h1 className="text-2xl font-bold text-white tracking-wide drop-shadow"></h1>
 
         <div className="flex items-center gap-6">
-          {/* 🔔 Notification Icon */}
+          {/* 🎨 Theme Selector */}
+          <div className="relative" ref={themeRef}>
+            <div
+              className="cursor-pointer group p-1"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowThemeDropdown(!showThemeDropdown);
+              }}
+            >
+              <FaPaintBrush className="text-xl text-white group-hover:text-yellow-300 transition" />
+            </div>
+
+            {showThemeDropdown && (
+              <div className="absolute top-10 right-0 bg-white border rounded-lg shadow-xl w-48 z-50 animate-fade-in py-2">
+                <div className="px-4 py-1 text-[10px] font-bold text-gray-400 uppercase tracking-widest border-b mb-1">
+                  Background
+                </div>
+
+                {[
+                  { id: "bubbles", label: "Bubbles Theme" },
+                  { id: "image", label: "Green Theme" },
+                  { id: "white", label: "Default White" },
+                ].map((t) => (
+                  <div
+                    key={t.id}
+                    onClick={() => {
+                      onThemeChange(t.id);
+                      setShowThemeDropdown(false);
+                    }}
+                    className="flex items-center justify-between px-4 py-2.5 hover:bg-blue-50 cursor-pointer transition text-sm text-gray-700 font-medium"
+                  >
+                    {t.label}
+
+                    {currentTheme === t.id && (
+                      <FaCheck className="text-blue-500 text-xs" />
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* 🔔 Notifications */}
           <div
             className="relative cursor-pointer group"
             onClick={() => navigate("/admin/notifications")}
@@ -131,27 +166,29 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* USER DROPDOWN */}
+          {/* 👤 User Menu */}
           <div
             ref={menuRef}
             className="relative flex items-center gap-2 cursor-pointer select-none"
-            onClick={() => setShowMenu((prev) => !prev)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowMenu((prev) => !prev);
+            }}
           >
             <FaUserCircle className="text-3xl text-white shadow" />
+
             <span className="text-white font-semibold hidden md:inline">
               {user?.name || "Admin"}
             </span>
 
             <FaChevronDown
-              className={`text-white ml-1 transition-transform duration-200 ${showMenu ? "rotate-180" : ""
-                }`}
+              className={`text-white ml-1 transition-transform duration-200 ${
+                showMenu ? "rotate-180" : ""
+              }`}
             />
 
             {showMenu && (
-              <div
-                className="absolute top-12 right-0 bg-white border rounded-lg shadow-lg w-56 z-50 text-base animate-fade-in"
-                onClick={(e) => e.stopPropagation()} // 🔥 prevents reopen
-              >
+              <div className="absolute top-12 right-0 bg-white border rounded-lg shadow-lg w-56 z-50 text-base animate-fade-in">
                 <div
                   onClick={() => {
                     navigate("/admin/profile");
@@ -159,7 +196,8 @@ const Navbar = () => {
                   }}
                   className="flex items-center gap-3 px-4 py-3 hover:bg-blue-50 cursor-pointer transition"
                 >
-                  <FaUser className="text-blue-600" /> View Profile
+                  <FaUser className="text-blue-600" />
+                  View Profile
                 </div>
 
                 <div
@@ -169,21 +207,21 @@ const Navbar = () => {
                   }}
                   className="flex items-center gap-3 px-4 py-3 hover:bg-blue-50 cursor-pointer transition"
                 >
-                  <FaKey className="text-blue-600" /> Change Password
+                  <FaKey className="text-blue-600" />
+                  Change Password
                 </div>
 
-              <div
+                <div
                   onClick={() => {
                     navigate("/admin/rules");
                     setShowMenu(false);
                   }}
                   className="flex items-center gap-3 px-4 py-3 hover:bg-blue-50 cursor-pointer transition border-t"
                 >
-                  <FaCog className="text-blue-600" /> Company Rules & Regulations
+                  <FaCog className="text-blue-600" />
+                  Company Rules
                 </div>
-         
 
-                {/* LOGOUT */}
                 <div
                   onClick={() => {
                     handleLogout();
@@ -191,12 +229,11 @@ const Navbar = () => {
                   }}
                   className="flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-blue-50 cursor-pointer transition border-t"
                 >
-                  <FaSignOutAlt /> Logout
+                  <FaSignOutAlt />
+                  Logout
                 </div>
               </div>
             )}
-
-
           </div>
         </div>
       </nav>
@@ -205,5 +242,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
-// --- END OF FILE Navbar.jsx ---

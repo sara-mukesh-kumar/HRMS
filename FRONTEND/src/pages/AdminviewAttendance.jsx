@@ -663,7 +663,7 @@ const StatusListModal = ({ isOpen, onClose, title, employees, employeeImages, al
                       <tr key={emp.employeeId || index} className="hover:bg-slate-50 transition-colors">
                         <td className="px-4 py-5 font-semibold">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-blue-700 font-bold border border-slate-300 overflow-hidden">{profilePic ? <img src={profilePic} alt="" className="w-full h-full object-cover" /> : (emp.name || emp.employeeName || "U").charAt(0)}</div>
+                            <div className="w-10 h-10 rounded-full flex items-center justify-center text-blue-700 font-bold border border-slate-300 overflow-hidden">{profilePic ? <img src={profilePic} alt="" className="w-full h-full object-cover" /> : (emp.name || emp.employeeName || "U").charAt(0)}</div>
                             <div><p className="font-semibold text-slate-800">{emp.name || emp.employeeName || employeeInfo.name}</p><p className="text-xs text-slate-500 font-mono">{emp.employeeId}</p></div>
                           </div>
                         </td>
@@ -689,7 +689,7 @@ const Pagination = ({ totalItems, itemsPerPage, currentPage, onPageChange, setIt
   const endItem = Math.min(currentPage * itemsPerPage, totalItems);
   if (totalItems === 0) return null;
   return (
-    <div className="flex items-center justify-between p-4 bg-white border-t border-slate-200 rounded-b-2xl">
+    <div className="flex items-center justify-between p-4  border-t border-slate-200 rounded-b-2xl">
       <div className="flex items-center gap-2"><label className="text-sm font-medium text-slate-600">Rows:</label><select value={itemsPerPage} onChange={(e) => { setItemsPerPage(Number(e.target.value)); onPageChange(1); }} className="bg-slate-50 border border-slate-300 text-sm rounded-md p-1.5"><option value="10">10</option><option value="25">25</option><option value="50">50</option></select></div>
       <div className="flex items-center gap-4"><span className="text-sm font-medium text-slate-600">Showing {startItem}-{endItem} of {totalItems}</span><div><button onClick={() => onPageChange(currentPage - 1)} disabled={currentPage === 1} className="px-3 py-1.5 text-sm font-medium text-slate-600 bg-white border border-r-0 border-slate-300 rounded-l-md hover:bg-slate-100 disabled:opacity-50">Previous</button><button onClick={() => onPageChange(currentPage + 1)} disabled={currentPage >= totalPages} className="px-3 py-1.5 text-sm font-medium text-slate-600 bg-white border border-slate-300 rounded-r-md hover:bg-slate-100 disabled:opacity-50">Next</button></div></div>
     </div>
@@ -993,20 +993,20 @@ const AdminAttendance = () => {
   );
 
   return (
-    <div className="p-4 md:p-8 bg-slate-100 min-h-screen font-sans">
+    <div className="p-4 md:p-8  min-h-screen font-sans">
       <div className="max-w-7xl mx-auto space-y-8">
 
         {/* Daily Log Section */}
-        <div className="bg-white rounded-2xl shadow-lg border border-slate-200/80 overflow-hidden">
+        <div className=" rounded-2xl bg-white/20 backdrop-blur-md rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
           <div className="p-5 border-b border-slate-200 bg-slate-50/50">
             <div className="mb-4">
               <div className="flex items-center gap-2 text-xl font-bold text-slate-800"><FaCalendarAlt className="text-blue-600" /> Daily Attendance Log</div>
             </div>
             <div className="flex flex-wrap items-center gap-4">
-              <div className="relative group flex-grow-0"><FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors" /><input type="text" placeholder="Search Name or ID..." value={dailySearchTerm} onChange={(e) => { setDailySearchTerm(e.target.value); setDailyCurrentPage(1); }} className="pl-10 pr-3 py-2 w-64 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 transition-all shadow-sm" /></div>
-              <div className="flex items-center bg-white shadow-sm border rounded-lg overflow-hidden"><span className="px-3 bg-slate-50 text-slate-500 text-sm font-bold border-r">From</span><input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="pl-2 pr-2 py-2 outline-none text-slate-700 font-medium" /></div>
-              <div className="flex items-center bg-white shadow-sm border rounded-lg overflow-hidden"><span className="px-3 bg-slate-50 text-slate-500 text-sm font-bold border-r">To</span><input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className="pl-2 pr-2 py-2 outline-none text-slate-700 font-medium" /></div>
-              <div className="flex items-center gap-3 ml-auto"><button onClick={exportDailyLogToExcel} className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-transform active:scale-95"><FaFileExcel /><span>Export</span></button></div>
+              <div className="relative group flex-grow-0"><FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors" /><input type="text" placeholder="Search Name or ID..." value={dailySearchTerm} onChange={(e) => { setDailySearchTerm(e.target.value); setDailyCurrentPage(1); }} className="pl-10 pr-3 py-2 w-64 bg-white border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 transition-all shadow-sm" /></div>
+              <div className="  w-64 bg-white border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 transition-all shadow-sm overflow-hidden"><span className="px-3 bg-slate-50 text-slate-500 text-sm font-bold border-r">From</span><input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="pl-2 pr-2 py-2 outline-none text-slate-700 font-medium" /></div>
+              <div className=" w-64 bg-white border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 transition-all shadow-sm overflow-hidden"><span className="px-3 bg-slate-50 text-slate-500 text-sm font-bold border-r">To</span><input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className="pl-2 pr-2 py-2 outline-none text-slate-700 font-medium" /></div>
+              <div className="flex items-center gap-3 ml-auto"><button onClick={exportDailyLogToExcel} className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 cursor-pointer focus:ring-blue-500 transition-transform active:scale-95"><FaFileExcel /><span>Export</span></button></div>
             </div>
           </div>
           <div className="p-5 grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -1014,7 +1014,12 @@ const AdminAttendance = () => {
             <StatCard icon={<FaCheckCircle className="text-green-500 text-3xl" />} title="Shift Completed" value={dailyStats.completedCount} colorClass="border-green-500" onClick={() => handleOpenStatusModal('COMPLETED')} />
             {startDate === endDate && (<StatCard icon={<FaUserSlash className="text-red-500 text-3xl" />} title="Login Required" value={loading ? '...' : dailyStats.absentCount} colorClass="border-red-500" onClick={() => handleOpenStatusModal('ABSENT')} />)}
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto rounded-2xl shadow-lg border border-gray-100 relative z-10 overflow-hidden ">
+
+            
+
+
+
             <table className="min-w-full text-sm">
               <thead className="bg-slate-800 text-slate-100 uppercase tracking-wider">
                 <tr><th className="px-6 py-4 text-left">Employee</th><th className="px-6 py-4 text-left">Date</th><th className="px-6 py-4 text-left">Punch In</th><th className="px-6 py-4 text-left">Punch Out</th><th className="px-6 py-4 text-left">Work Hrs</th><th className="px-6 py-4 text-left">Duration</th><th className="px-6 py-4 text-left">Login Status</th><th className="px-6 py-4 text-left">Worked Status</th><th className="px-6 py-4 text-left">Actions</th></tr>
@@ -1079,7 +1084,7 @@ const AdminAttendance = () => {
         </div>
 
         {/* Employee Attendance Summary Section */}
-        <div className="bg-white rounded-2xl shadow-lg border border-slate-200/80 overflow-hidden mt-8">
+        <div className=" rounded-2xl shadow-lg border border-slate-200/80 overflow-hidden mt-8">
           <div className="p-6 border-b border-slate-200 bg-slate-50/50">
             <div className="flex flex-col gap-6">
               <div className="flex items-center justify-between">
